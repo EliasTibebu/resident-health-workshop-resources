@@ -40,5 +40,5 @@ jobs:
           #
           # Option 2: Claude Pro/Max subscription via OAuth token
           # Generate with: claude setup-token
-          # Note: tokens expire in ~24 hours, requires periodic refresh
+          # Note: technically against Anthropic TOS for multiple developers to use a single subscription
           # anthropic_api_key: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

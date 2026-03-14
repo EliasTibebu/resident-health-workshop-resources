@@ -21,7 +21,7 @@ This workshop teaches you how to build that system. You'll create an "AI Layer" 
 
 1. **Baseline** - Apply your current AI workflow to a brownfield development task
 2. **PIV Loop** - Apply planning, implementing, and validating to the same task
-3. **Build a Command** - Create your own workflow command for something you do daily/weekly
+3. **Build a Skill** - Create your own workflow skill to automate something you do daily/weekly
 4. **AI-Optimized** - Build on top of an AI-optimized codebase (Next.js)
 
 ## Contents
@@ -109,7 +109,7 @@ npx agent-browser@latest open example.com
 
 ### MCP Servers
 
-This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [official Atlassian Rovo MCP server](https://github.com/atlassian/atlassian-mcp-server). When configured, commands like `/create-stories` can push stories directly to Jira.
+This repo includes a [`.claude/.mcp.json`](./.claude/.mcp.json) configuration for the [official Atlassian Rovo MCP server](https://github.com/atlassian/atlassian-mcp-server). When configured, commands like `/create-stories` can push stories directly to Jira.
 
 **Setup:**
 1. Requires Node.js v18+ and an Atlassian Cloud account
@@ -128,7 +128,33 @@ Example workflows in [`.github/workflows/`](./.github/workflows/) demonstrating 
 | [`pr-review.yml`](./.github/workflows/pr-review.yml) | PR opened/updated | Automated code review with Claude Code |
 | [`security-review.yml`](./.github/workflows/security-review.yml) | PR opened | Security vulnerability scanning |
 
-**Setup:** Add `ANTHROPIC_API_KEY` to your repo's Settings > Secrets and install the [Claude GitHub App](https://github.com/apps/claude).
+#### Getting the GitHub Actions Working
+
+1. **Install the Claude GitHub App** on your repository:
+   - Go to [github.com/apps/claude](https://github.com/apps/claude)
+   - Click "Install" and select the repository
+   - The app needs read/write access to Contents, Issues, and Pull Requests
+
+2. **Add your API key as a repository secret:**
+   - Go to your repo's **Settings > Secrets and variables > Actions**
+   - Click **New repository secret**
+   - Name: `ANTHROPIC_API_KEY`
+   - Value: Your API key from [console.anthropic.com](https://console.anthropic.com)
+
+3. **Test it:**
+   - Create a new issue or PR and mention `@claude` in a comment
+   - Claude will respond within the thread
+   - For automatic PR reviews, just open a PR and the `pr-review.yml` workflow triggers automatically
+
+4. **Optional - use your Claude subscription instead of API key:**
+   - Run `claude setup-token` locally to generate an OAuth token
+   - Add it as a secret named `CLAUDE_CODE_OAUTH_TOKEN`
+   - In `claude.yml`, swap the `anthropic_api_key` line to use the OAuth token
+   - Note: OAuth tokens expire in ~24 hours and need periodic refresh
+
+#### Quick setup via CLI
+
+If you have Claude Code installed, you can run `/install-github-app` inside Claude Code to set everything up interactively.
 
 ## Exercise Repository
 
