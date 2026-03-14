@@ -107,6 +107,27 @@ npx agent-browser@latest install
 npx agent-browser@latest open example.com
 ```
 
+### MCP Servers
+
+This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [Jira MCP server](https://github.com/sooperset/mcp-atlassian) (`mcp-atlassian`). When configured, commands like `/create-stories` can push stories directly to Jira.
+
+**Setup:**
+1. Create a Jira API token at https://id.atlassian.com/manage/api-tokens
+2. Update `.mcp.json` with your Jira URL, email, and API token
+3. Requires `uv` installed (`pip install uv`)
+
+### GitHub Actions (CI/CD)
+
+Example workflows in [`.github/workflows/`](./.github/workflows/) demonstrating AI in CI/CD:
+
+| Workflow | Trigger | Description |
+|----------|---------|-------------|
+| [`claude.yml`](./.github/workflows/claude.yml) | `@claude` in PR/issue comments | Interactive Claude Code assistant on GitHub |
+| [`pr-review.yml`](./.github/workflows/pr-review.yml) | PR opened/updated | Automated code review with Claude Code |
+| [`security-review.yml`](./.github/workflows/security-review.yml) | PR opened | Security vulnerability scanning |
+
+**Setup:** Add `ANTHROPIC_API_KEY` to your repo's Settings > Secrets and install the [Claude GitHub App](https://github.com/apps/claude).
+
 ## Exercise Repository
 
 The hands-on exercises use a separate repository:

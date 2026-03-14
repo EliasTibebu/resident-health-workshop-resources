@@ -1,11 +1,11 @@
 ---
 description: Generate Jira user stories from a PRD
-argument-hint: <path-to-prd>
+argument-hint: <path-to-prd> [--project PROJECT_KEY] [--epic EPIC_KEY]
 ---
 
 # Create Jira Stories from PRD
 
-Generate structured user stories ready for Jira from a Product Requirements Document.
+Generate structured user stories from a Product Requirements Document. When Jira MCP is configured, automatically creates the stories in Jira.
 
 **Input**: $ARGUMENTS
 
@@ -23,6 +23,10 @@ Extract:
 - Acceptance criteria from success criteria and requirements
 - Implementation phases and their deliverables
 - Technical constraints and dependencies
+
+Parse optional flags from arguments:
+- `--project` or `-p`: Jira project key (e.g., `RH`, `PROJ`)
+- `--epic` or `-e`: Existing epic key to link stories to (e.g., `RH-42`)
 
 ---
 
@@ -52,11 +56,11 @@ For each feature or requirement in the PRD:
 ### Story Categories
 
 Group stories by type:
-- **Feature**: New functionality
-- **Enhancement**: Improvement to existing functionality
-- **Bug**: Fix for known issues
-- **Technical**: Infrastructure, refactoring, tooling
-- **Spike**: Research or investigation needed
+- **Feature**: New functionality (Jira type: Story)
+- **Enhancement**: Improvement to existing functionality (Jira type: Story)
+- **Bug**: Fix for known issues (Jira type: Bug)
+- **Technical**: Infrastructure, refactoring, tooling (Jira type: Task)
+- **Spike**: Research or investigation needed (Jira type: Task)
 
 ---
 
@@ -68,9 +72,11 @@ Group stories by type:
 ## [STORY-ID] Story Title
 
 **Type**: Feature | Enhancement | Technical | Spike
+**Jira Type**: Story | Task | Bug
 **Priority**: High | Medium | Low
 **Complexity**: Small | Medium | Large
 **Phase**: (from PRD implementation phases)
+**Labels**: (relevant labels like `frontend`, `backend`, `api`, `database`)
 
 ### Description
 As a [user type], I want to [action], so that [benefit].
@@ -113,30 +119,57 @@ Before output, verify:
 
 ## Phase 5: OUTPUT
 
-Save the stories to `.agents/stories/` directory.
+Save the stories to `.agents/stories/` directory as a markdown file.
 
-```markdown
-## Stories Generated
+---
 
-**Source PRD**: `{prd-path}`
-**Total Stories**: {count}
-**By Phase**:
-- Phase 1: {count} stories
-- Phase 2: {count} stories
-- Phase 3: {count} stories
+## Phase 6: JIRA INTEGRATION (when MCP is available)
 
-**By Priority**:
-- High: {count}
-- Medium: {count}
-- Low: {count}
+**Check if the Jira MCP server is available.** If Jira MCP tools are accessible (e.g., `jira_create_issue`, `jira_search`), offer to push stories directly to Jira.
 
-### Recommended Sprint Planning
-{Suggest how to group stories into sprints based on dependencies and phases}
+### If Jira MCP IS available:
 
-### Next Steps
-1. Review stories with the team
-2. Import into Jira (stories are formatted for easy copy-paste)
-3. Begin implementation with `/plan` for each story
+1. **Ask the user** before creating issues:
+   ```
+   I've generated {count} stories. Would you like me to create these in Jira?
+   - Project: {PROJECT_KEY} (or ask if not provided via --project)
+   - Epic: {EPIC_KEY} (or ask if not provided via --epic)
+   ```
+
+2. **If user confirms**, create issues in Jira:
+   - Use `jira_create_issue` for each story with:
+     - `project`: The project key
+     - `issuetype`: Map from story category (Story, Task, Bug)
+     - `summary`: Story title
+     - `description`: Full description + acceptance criteria formatted in Jira markdown
+     - `priority`: Map High/Medium/Low to Jira priorities
+     - `labels`: From the Labels field
+   - Use `jira_link_to_epic` to link each story to the epic (if provided)
+   - Use `jira_add_comment` to add technical notes as a comment on each issue
+
+3. **Report created issues**:
+   ```markdown
+   ## Jira Issues Created
+
+   | Key | Title | Type | Priority |
+   |-----|-------|------|----------|
+   | RH-101 | Story title | Story | High |
+   | RH-102 | Story title | Task | Medium |
+   ...
+
+   **Epic**: RH-42
+   **Project**: RH
+   **Board URL**: https://your-org.atlassian.net/jira/software/projects/RH/board
+   ```
+
+### If Jira MCP is NOT available:
+
+Output the stories as markdown only and note:
+```
+Jira MCP is not configured. To push stories to Jira automatically:
+1. Get an API token from https://id.atlassian.com/manage/api-tokens
+2. Configure .mcp.json with your Jira credentials
+3. Re-run this command
 ```
 
 ---
@@ -148,3 +181,4 @@ Save the stories to `.agents/stories/` directory.
 - Technical stories need acceptance criteria too (build passes, tests pass, etc.)
 - Include a "definition of done" story if the team doesn't have one
 - Reference the PRD section for each story so reviewers can trace back
+- When pushing to Jira, the story descriptions use Jira wiki markup (not GitHub markdown)
