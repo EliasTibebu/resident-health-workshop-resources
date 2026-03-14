@@ -109,12 +109,14 @@ npx agent-browser@latest open example.com
 
 ### MCP Servers
 
-This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [Jira MCP server](https://github.com/sooperset/mcp-atlassian) (`mcp-atlassian`). When configured, commands like `/create-stories` can push stories directly to Jira.
+This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [official Atlassian Rovo MCP server](https://github.com/atlassian/atlassian-mcp-server). When configured, commands like `/create-stories` can push stories directly to Jira.
 
 **Setup:**
-1. Create a Jira API token at https://id.atlassian.com/manage/api-tokens
-2. Update `.mcp.json` with your Jira URL, email, and API token
-3. Requires `uv` installed (`pip install uv`)
+1. Requires Node.js v18+ and an Atlassian Cloud account
+2. On first use, a browser window opens for OAuth authentication
+3. Supports Jira, Confluence, and Compass
+
+**Or add via CLI:** `claude mcp add --transport sse atlassian https://mcp.atlassian.com/v1/mcp`
 
 ### GitHub Actions (CI/CD)
 
