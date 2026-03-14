@@ -119,6 +119,8 @@ Before output, verify:
 
 ## Phase 5: OUTPUT
 
+Create the directory if it doesn't exist: `mkdir -p .agents/stories`
+
 Save the stories to `.agents/stories/` directory as a markdown file.
 
 ---

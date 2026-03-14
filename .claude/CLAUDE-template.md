@@ -46,9 +46,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ---
 
-## Project Structure
+## Architecture
 
-<!-- Describe your folder organization. This varies greatly by project type -->
+<!-- Describe your folder organization and how the code is organized. Examples:
+- Layered (routes → services → data)
+- Component-based (features as self-contained modules)
+- MVC pattern
+- Event-driven
+- etc.
+-->
 
 ```
 {root}/
@@ -56,18 +62,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ├── {dir}/     # {description}
 └── {dir}/     # {description}
 ```
-
----
-
-## Architecture
-
-<!-- Describe how the code is organized. Examples:
-- Layered (routes → services → data)
-- Component-based (features as self-contained modules)
-- MVC pattern
-- Event-driven
-- etc.
--->
 
 {Describe the architectural approach and data flow}
 

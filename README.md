@@ -53,7 +53,7 @@ Example configuration demonstrating the AI Layer concepts from the workshop.
 
 | Command | Description |
 |---------|-------------|
-| [`/prd`](./.claude/commands/prd.md) | Create a Product Requirements Document (interactive) |
+| [`/prd-interactive`](./.claude/commands/prd-interactive.md) | Create a Product Requirements Document (interactive, asks questions) |
 | [`/create-prd`](./.claude/commands/create-prd.md) | Generate a comprehensive PRD from conversation context |
 | [`/plan`](./.claude/commands/plan.md) | Generate an implementation plan |
 | [`/implement`](./.claude/commands/implement.md) | Execute a plan with validation loops |
