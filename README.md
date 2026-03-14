@@ -74,6 +74,7 @@ Example configuration demonstrating the AI Layer concepts from the workshop.
 | Skill | Description |
 |-------|-------------|
 | [`agent-browser`](./.claude/skills/agent-browser/SKILL.md) | Browser automation for web testing and validation |
+| [`pptx-generator`](./.claude/skills/pptx-generator/SKILL.md) | Generate and edit presentation slides, LinkedIn carousels, and manage reusable layouts |
 
 ##### Installing agent-browser
 
