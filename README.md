@@ -109,7 +109,7 @@ npx agent-browser@latest open example.com
 
 ### MCP Servers
 
-This repo includes a [`.claude/.mcp.json`](./.claude/.mcp.json) configuration for the [official Atlassian Rovo MCP server](https://github.com/atlassian/atlassian-mcp-server). When configured, commands like `/create-stories` can push stories directly to Jira.
+This repo includes a [`.mcp.json`](./.mcp.json) configuration for the [official Atlassian Rovo MCP server](https://github.com/atlassian/atlassian-mcp-server). When configured, commands like `/create-stories` can push stories directly to Jira.
 
 **Setup:**
 1. Requires Node.js v18+ and an Atlassian Cloud account
